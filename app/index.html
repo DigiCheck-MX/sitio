@@ -135,10 +135,17 @@ h2{font:600 17px Poppins;margin:22px 4px 10px}
     l.push(item); if (!guardarL(l)) return { error: 'Este aparato no deja guardar. Revisa que no esté en modo incógnito.' };
     return { ok: true, item: item };
   }
+  // ¿Se abrió desde la app de Android? (la primera página trae ese referrer; se recuerda en esta sesión)
+  try { if (String(document.referrer).indexOf('android-app://') === 0) sessionStorage.setItem('dgc_twa', '1'); } catch (e) {}
+  const enApp = () => { try { return sessionStorage.getItem('dgc_twa') === '1'; } catch (e) { return false; } };
+  function conMarca(url) {   // el panel abierto desde la app no muestra botones de pago
+    if (!enApp()) return url;
+    try { const u = new URL(url); u.searchParams.set('app', 'android'); return u.href; } catch (e) { return url; }
+  }
   function abrir(item) {
     ses.set('dgc_abierto', '1');
     const l = leer(); const x = l.find(i => i.id === item.id); if (x) { x.uso = Date.now(); guardarL(l); }
-    location.href = item.url;
+    location.href = conMarca(item.url);
   }
 
   let abierto = null;

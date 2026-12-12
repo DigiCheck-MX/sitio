@@ -93,6 +93,18 @@ p{text-wrap:pretty}img{height:auto;max-width:100%}
 .rail figcaption b{display:block;font:600 17px Poppins;margin-bottom:4px}.rail figcaption span{color:var(--ink2);font-size:14.5px;line-height:1.45;display:block}
 .flechas{display:flex;gap:10px;justify-content:flex-end;margin-top:-6px}.flechas button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--linea);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
 
+/* panel en la computadora */
+.pc-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:none}.pc-tabs::-webkit-scrollbar{display:none}
+.pc-tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--linea);background:var(--card);color:var(--ink);font:600 15px Poppins;cursor:pointer}
+.pc-tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.lap{background:#0b1222;border-radius:18px;padding:0 10px 10px;box-shadow:0 30px 70px rgba(13,59,140,.22)}
+.lap-bar{display:flex;align-items:center;gap:7px;height:34px;padding:0 6px}.lap-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.lap-bar i:nth-child(2){background:#febc2e}.lap-bar i:nth-child(3){background:#28c840}
+.lap-bar span{margin-left:10px;color:#8ea2c6;font:500 13px Inter}
+.lap-pant{position:relative;cursor:zoom-in;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#eef1f6}
+.lap-pant img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transition:opacity .5s ease}.lap-pant img.on{opacity:1}
+.pc-txt{text-align:center;color:var(--ink2);font-size:16.5px;margin:16px auto 0;max-width:720px;min-height:52px}
+@media(max-width:640px){.lap{border-radius:12px;padding:0 6px 6px}.lap-bar{height:26px}.lap-bar i{width:8px;height:8px}.lap-bar span{font-size:11px}}
+
 /* nómina */
 .nom{background:var(--bg2)}
 .ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -181,7 +193,7 @@ footer a{color:#dbe6fb;text-decoration:none}footer a:hover{text-decoration:under
 
 <nav class="nav" aria-label="Principal"><div class="in">
   <a class="marca" href="#inicio"><img src="img/icono.svg" alt="" width="36" height="36"><span>Digi<b>Check</b></span></a>
-  <ul><li><a href="#formas">Cómo funciona</a></li><li><a href="#funciones">Funciones</a></li><li><a href="#nomina">Nómina</a></li><li><a href="#precios">Precios</a></li><li><a href="#preguntas">Preguntas</a></li></ul>
+  <ul><li><a href="#formas">Cómo funciona</a></li><li><a href="#funciones">Funciones</a></li><li><a href="#panel">Panel</a></li><li><a href="#nomina">Nómina</a></li><li><a href="#precios">Precios</a></li><li><a href="#preguntas">Preguntas</a></li></ul>
   <a class="btn v wa" href="#">Pedir demostración</a>
 </div></nav>
 
@@ -232,6 +244,27 @@ footer a{color:#dbe6fb;text-decoration:none}footer a:hover{text-decoration:under
   <div class="cab"><span class="eti">Funciones</span><h2>Todo lo que hace por ti</h2><p>Pantallas reales del sistema. Desliza para ver cada función.</p></div>
   <div class="rail" id="rail"></div>
   <div class="flechas"><button type="button" id="ant" aria-label="Anterior">←</button><button type="button" id="sig" aria-label="Siguiente">→</button></div>
+</div></section>
+
+<section class="band pc" id="panel"><div class="in">
+  <div class="cab"><span class="eti">Tu panel</span><h2>Así se ve en la computadora</h2><p>Todo desde el navegador, sin instalar nada. Estas son pantallas reales del panel, con datos de ejemplo.</p></div>
+  <div class="pc-tabs" role="tablist" aria-label="Pantallas del panel">
+    <button type="button" role="tab" data-pc="0" aria-selected="true">Hoy en vivo</button>
+    <button type="button" role="tab" data-pc="1" aria-selected="false">Tus trabajadores</button>
+    <button type="button" role="tab" data-pc="2" aria-selected="false">La semana</button>
+    <button type="button" role="tab" data-pc="3" aria-selected="false">Reportes</button>
+    <button type="button" role="tab" data-pc="4" aria-selected="false">Costo por obra</button>
+  </div>
+  <div class="lap"><div class="lap-bar" aria-hidden="true"><i></i><i></i><i></i><span>Panel de DigiCheck</span></div>
+    <div class="lap-pant" id="pcPant">
+      <img src="img/panel_inicio.jpg" alt="Inicio del panel: quién checó hoy, quién llegó tarde y quién falta" width="1920" height="1200" class="on">
+      <img src="img/panel_trabajadores.jpg" alt="Trabajadores: la ficha de cada quien con su PIN, lugar de trabajo, gafete, vacaciones y ausencias" width="1920" height="1200" loading="lazy">
+      <img src="img/panel_semana.jpg" alt="La semana: las checadas de cada día por trabajador, con retardos y horas extra" width="1920" height="1200" loading="lazy">
+      <img src="img/panel_reportes.jpg" alt="Reportes: minutos tarde por trabajador, faltas, horas extra y entrega a la autoridad" width="1920" height="1200" loading="lazy">
+      <img src="img/panel_costo_obra.jpg" alt="Costo por lugar de trabajo: lo gastado contra el presupuesto de cada obra y las horas de cada trabajador" width="1920" height="1200" loading="lazy">
+    </div>
+  </div>
+  <p class="pc-txt" id="pcTxt" aria-live="polite"></p>
 </div></section>
 
 <section class="band nom" id="nomina"><div class="in">
@@ -367,7 +400,7 @@ footer a{color:#dbe6fb;text-decoration:none}footer a:hover{text-decoration:under
 </div></section>
 <footer><div class="in">
   <span>© <span id="anio">2026</span> DigiCheck · Control de asistencia digital</span>
-  <nav aria-label="Pie de página"><a href="terminos.html">Términos y privacidad</a><a class="wa" href="#">WhatsApp</a><a href="#precios">Precios</a></nav>
+  <nav aria-label="Pie de página"><a href="mailto:soporte@digicheck.app">soporte@digicheck.app</a><a href="terminos.html">Términos y privacidad</a><a class="wa" href="#">WhatsApp</a><a href="#precios">Precios</a></nav>
 </div></footer>
 
 <script>
@@ -499,10 +532,29 @@ footer a{color:#dbe6fb;text-decoration:none}footer a:hover{text-decoration:under
       if (visible && !raf) { if (t0 !== null) t0 = performance.now() - Math.max(4.5, (performance.now() - t0) / 1000) * 1000; raf = requestAnimationFrame(paso); }
     }, { threshold: 0.25 }).observe(caja);
   })();
+
+  // Panel en la computadora: pestañas con las pantallas; cambian solas cada 6 s mientras se ven
+  (function () {
+    const TXT = ['Al abrir el panel ves quién checó hoy, quién llegó tarde, quién falta y en qué lugar de trabajo está cada quien.',
+      'La ficha de cada trabajador: su PIN, su lugar de trabajo, gafete, formatos, vacaciones y ausencias.',
+      'La semana completa: las checadas de cada día, los retardos y las horas extra, lista para la nómina.',
+      'Reportes por semana, mes o fechas: minutos tarde, faltas, horas extra y la entrega para la autoridad.',
+      'Cuánto llevas gastado en la gente de cada obra contra su presupuesto, y cuántas horas lleva ahí cada trabajador.'];
+    const tabs = [...document.querySelectorAll('[data-pc]')], imgs = [...document.querySelectorAll('#pcPant img')], txt = document.getElementById('pcTxt');
+    if (!tabs.length) return;
+    let i = 0, quieto = false, visible = false;
+    const pon = n => { i = n; tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === n))); imgs.forEach((m, k) => { if (k === n) m.loading = 'eager'; m.classList.toggle('on', k === n); }); txt.textContent = TXT[n]; };
+    tabs.forEach((t, k) => t.addEventListener('click', () => { quieto = true; pon(k); t.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); }));
+    pon(0);
+    document.getElementById('pcPant').addEventListener('click', () => { const m = imgs[i]; if (m && innerWidth < 700) window.open(m.currentSrc || m.src, '_blank', 'noopener'); });
+    if ((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0.4 }).observe(document.getElementById('pcPant'));
+    setInterval(() => { if (visible && !quieto) pon((i + 1) % tabs.length); }, 6000);
+  })();
   // Aparecen al bajar
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('vis'); io.unobserve(x.target); } }), { threshold: 0.12 });
-    document.querySelectorAll('.formas h2,.lista4>div,.cab,.rail figure,.tj,.dgrid>div,.aut .in>div:first-child,.chk li,.plan,.faq h2,.faq details,.fin .in>*').forEach((el, i) => {
+    document.querySelectorAll('.formas h2,.lista4>div,.cab,.lap,.rail figure,.tj,.dgrid>div,.aut .in>div:first-child,.chk li,.plan,.faq h2,.faq details,.fin .in>*').forEach((el, i) => {
       el.classList.add('rv'); el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el);
     });
   }
