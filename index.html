@@ -125,8 +125,15 @@ p{text-wrap:pretty}img{height:auto;max-width:100%}
 .aut p{color:#d6e2f8;font-size:18px}.aut s{text-decoration-color:#ff6b6b;text-decoration-thickness:3px;color:#b9c8e6}
 .aut ul{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
 .aut li,.chk li{display:flex;gap:10px;align-items:flex-start}.aut li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--verde2)}
-.aut img{width:100%;max-width:360px;justify-self:center;border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.35);display:block}
-@media(max-width:780px){.aut .in{grid-template-columns:1fr}.aut ul{grid-template-columns:1fr}}
+.adiag{width:100%;max-width:380px;justify-self:center;aspect-ratio:1080/1860;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35);background:linear-gradient(180deg,#F3F7FD 0%,#E3ECFA 100%);position:relative}
+.ea{position:absolute;left:0;top:0;width:1080px;height:1860px;transform-origin:0 0;transform:scale(.35);font-family:Poppins,Inter,sans-serif;color:#0D3B8C}
+.ea-a{position:absolute}.ea-h{font:700 78px/1.1 Poppins;letter-spacing:-.5px}.ea-s{font:500 42px/1.3 Inter,sans-serif;color:#33507F;margin-top:18px}
+.ea-ok{display:inline-flex;align-items:center;gap:16px;background:#fff;color:#0D3B8C;font:600 36px Poppins;padding:20px 32px;border-radius:999px;box-shadow:0 10px 30px rgba(13,59,140,.18);white-space:nowrap}
+.ea-ok b{display:inline-flex;width:52px;height:52px;border-radius:50%;background:#22A447;color:#fff;align-items:center;justify-content:center;font-size:30px;flex:none}
+.ea-no{font-size:38px;color:#7A1A12}.ea-no b{background:#E0193A}.ea-no s{text-decoration-thickness:4px;text-decoration-color:#E0193A}
+.ea-tel{left:60px;top:690px;width:640px;height:1130px;border-radius:78px;background:#0E1525;padding:20px;box-shadow:0 40px 90px rgba(13,59,140,.35)}
+.ea-pant{width:100%;height:100%;border-radius:60px;overflow:hidden;background:#fff;position:relative}.ea-pant img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none}
+@media(max-width:780px){.aut .in{grid-template-columns:1fr}.aut ul{grid-template-columns:1fr}.adiag{max-width:340px}}
 
 /* datos */
 .datos .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,70px);align-items:start}
@@ -302,7 +309,16 @@ footer a{color:#dbe6fb;text-decoration:none}footer a:hover{text-decoration:under
     <p><s>Mandarle un Excel por correo.</s> Dale al inspector su propio acceso: una página de solo lectura con el registro de jornada del periodo que tú elijas.</p>
     <ul><li>Solo lectura</li><li>Se vence sola (de 1 a 30 días)</li><li>Con sello digital de cada checada</li><li>Sin sueldos ni fotos</li><li>Queda registro de quién la abrió</li><li>La cancelas cuando quieras</li></ul>
   </div>
-  <img src="img/autoridad.jpg" alt="Enlace para el inspector con el registro electrónico de la jornada laboral" loading="lazy" width="540" height="960">
+  <div class="adiag" role="img" aria-label="Animación: enlace de solo lectura para el inspector con el registro electrónico de la jornada laboral"><div class="ea" id="ea" aria-hidden="true">
+    <div class="ea-a" id="eat" style="left:80px;right:80px;top:120px"><div class="ea-h">¿Revisión de la<br><span style="color:#22A447">autoridad laboral?</span></div><div class="ea-s">Dale su propio acceso: un enlace de solo lectura que se vence solo.</div></div>
+    <div class="ea-a" id="eax" style="left:80px;top:560px"><span class="ea-ok ea-no"><b>✕</b><s>Mandarle un Excel por correo</s></span></div>
+    <div class="ea-a ea-tel" id="eap"><div class="ea-pant"><img id="eai" src="img/autoridad_pantalla.jpg" alt="" width="600" height="1692" loading="lazy"></div></div>
+    <div class="ea-a" id="eac1" style="left:500px;top:900px"><span class="ea-ok"><b>🔒</b>Solo lectura</span></div>
+    <div class="ea-a" id="eac2" style="left:500px;top:1010px"><span class="ea-ok"><b>⏳</b>Se vence solo</span></div>
+    <div class="ea-a" id="eac3" style="left:500px;top:1120px"><span class="ea-ok"><b>✓</b>Con sello digital</span></div>
+    <div class="ea-a" id="eac4" style="left:500px;top:1230px"><span class="ea-ok"><b style="background:#33507F">🙈</b>Sin sueldos ni fotos</span></div>
+    <div class="ea-a" id="eac5" style="left:500px;top:1340px"><span class="ea-ok"><b style="background:#33507F">📋</b>Sabes quién lo abrió</span></div>
+  </div></div>
 </div></section>
 
 <section class="band datos" id="datos"><div class="in">
@@ -454,10 +470,39 @@ footer a{color:#dbe6fb;text-decoration:none}footer a:hover{text-decoration:under
       if (visible && !raf) { if (t0 !== null) t0 = performance.now() - Math.max(4.5, (performance.now() - t0) / 1000) * 1000; raf = requestAnimationFrame(paso); }
     }, { threshold: 0.25 }).observe($i('fd'));
   })();
+
+  // Animación de «¿Revisión de la autoridad laboral?» (misma escena del video)
+  (function () {
+    const cl = x => Math.max(0, Math.min(1, x)), eo = x => { x = cl(x); return 1 - Math.pow(1 - x, 3); };
+    const ent = (t, a, d) => eo((t - a) / (d || 0.6)), $i = id => document.getElementById(id);
+    const S = (id, o, y, sc, x) => { const e = $i(id); e.style.opacity = o; e.style.transform = 'translate(' + (x || 0) + 'px,' + (y || 0) + 'px) scale(' + (sc == null ? 1 : sc) + ')'; };
+    const caja = document.querySelector('.adiag'), escala = () => { $i('ea').style.transform = 'scale(' + (caja.clientWidth / 1080) + ')'; };
+    escala(); if ('ResizeObserver' in window) new ResizeObserver(escala).observe(caja); else addEventListener('resize', escala);
+    const img = $i('eai'), recorrido = () => Math.max(0, (img.clientHeight || 1692) - 1090);
+    function pinta(t, vivo) {
+      let q = ent(t, 0.2); S('eat', q, (1 - q) * 60);
+      q = ent(t, 0.7, 0.5); S('eax', q, 0, 0.9 + 0.1 * q, (1 - q) * -120);
+      q = ent(t, 1.3, 0.8); S('eap', q, (1 - q) * 300);
+      for (let i = 1; i <= 5; i++) {
+        const z = ent(t, 1.5 + i * 0.4, 0.45), f = ((t - 4.6 - (i - 1) * 0.35) % 6 + 6) % 6, late = vivo && t > 4.6 && f < 0.5 ? 1 + 0.06 * Math.sin(f / 0.5 * Math.PI) : 1;
+        S('eac' + i, z, 0, (0.8 + 0.2 * z) * late, (1 - z) * 120);
+      }
+      const u = vivo && t > 3.6 ? 0.5 - 0.5 * Math.cos((t - 3.6) / 14 * 2 * Math.PI) : 0;
+      img.style.transform = 'translateY(' + (-recorrido() * u) + 'px)';
+    }
+    if ((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || !('IntersectionObserver' in window)) { pinta(99, false); return; }
+    pinta(0, true);
+    let t0 = null, visible = false, raf = 0;
+    const paso = now => { if (t0 === null) t0 = now; pinta((now - t0) / 1000, true); raf = visible ? requestAnimationFrame(paso) : 0; };
+    new IntersectionObserver(es => {
+      visible = es[0].isIntersecting;
+      if (visible && !raf) { if (t0 !== null) t0 = performance.now() - Math.max(4.5, (performance.now() - t0) / 1000) * 1000; raf = requestAnimationFrame(paso); }
+    }, { threshold: 0.25 }).observe(caja);
+  })();
   // Aparecen al bajar
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('vis'); io.unobserve(x.target); } }), { threshold: 0.12 });
-    document.querySelectorAll('.formas h2,.lista4>div,.cab,.rail figure,.tj,.dgrid>div,.aut .in>*,.chk li,.plan,.faq h2,.faq details,.fin .in>*').forEach((el, i) => {
+    document.querySelectorAll('.formas h2,.lista4>div,.cab,.rail figure,.tj,.dgrid>div,.aut .in>div:first-child,.chk li,.plan,.faq h2,.faq details,.fin .in>*').forEach((el, i) => {
       el.classList.add('rv'); el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el);
     });
   }
