@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.digicheck.twa",
+        "sha256_cert_fingerprints": ["B1:14:A7:A5:4B:B5:39:75:4F:DD:BD:EF:DA:26:E8:EA:D9:40:4B:A3:0A:C1:35:55:36:10:7C:91:82:60:97:78"]
+      }
+    }]
