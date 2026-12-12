@@ -71,10 +71,19 @@ p{text-wrap:pretty}img{height:auto;max-width:100%}
 
 /* formas de checar */
 .formas{background:var(--bg2)}.formas .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,70px);align-items:center}
-.formas img{width:100%;max-width:400px;justify-self:center;border-radius:28px;box-shadow:0 30px 70px rgba(13,59,140,.25);display:block}
+.diag{width:100%;max-width:420px;justify-self:center;aspect-ratio:1080/1720;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(13,59,140,.25);background:radial-gradient(circle at 30% 20%,#1F6FE5 0%,#0D3B8C 55%,#071E4A 100%);position:relative}
+.fd{position:absolute;left:0;top:0;width:1080px;height:1720px;transform-origin:0 0;transform:scale(.37);font-family:Poppins,Inter,sans-serif}
+.fd-a,.fd-c{position:absolute}.fd-h{font:700 82px/1.08 Poppins;color:#fff;letter-spacing:-1px}
+.fd-c{width:235px;height:370px;background:#fff;border-radius:30px;box-shadow:0 20px 50px rgba(0,0,0,.3);padding:26px 18px;text-align:center}
+.fd-i{width:110px;height:110px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:58px}
+.fd-t{font:700 36px Poppins;color:#0D3B8C}.fd-s{font:500 27px/1.3 Poppins;color:#33507F;margin-top:8px}
+.fd-sello{display:inline-block;background:#4CD35E;color:#0B2A12;font:700 40px Poppins;padding:18px 44px;border-radius:999px;box-shadow:0 10px 40px rgba(76,211,94,.5)}
+.fd-pan{left:120px;right:120px;top:1085px;height:260px;background:#fff;border-radius:36px;box-shadow:0 30px 70px rgba(0,0,0,.35);display:flex;align-items:center;gap:30px;padding:0 44px}
+.fd-pan img{width:150px;height:150px;flex:none}.fd-pt{font:700 56px Poppins;color:#0D3B8C}.fd-ps{font:500 32px/1.3 Poppins;color:#33507F}
+.fd-r{top:1440px;width:460px;background:#fff;border-radius:30px;padding:30px 32px;box-shadow:0 20px 50px rgba(0,0,0,.3)}.fd-rt{font:700 42px Poppins;color:#0D3B8C}.fd-rs{font:500 31px/1.35 Poppins;color:#33507F;margin-top:8px}
 .formas p{color:var(--ink2);font-size:18px}.lista4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
 .lista4 div{background:var(--card);border:1px solid var(--linea);border-radius:20px;padding:18px 20px}.lista4 b{font:600 18px Poppins;display:block}.lista4 span{color:var(--ink2);font-size:15px}
-@media(max-width:780px){.formas .in{grid-template-columns:1fr}.formas img{order:2;max-width:320px}}
+@media(max-width:780px){.formas .in{grid-template-columns:1fr}.diag{order:2;max-width:340px}}
 @media(max-width:420px){.lista4{grid-template-columns:1fr}}
 
 /* carrusel de funciones */
@@ -181,7 +190,24 @@ footer a{color:#dbe6fb;text-decoration:none}footer a:hover{text-decoration:under
 </div></header>
 
 <section class="band formas" id="formas"><div class="in">
-  <img src="img/diagrama.jpg" alt="Diagrama: Telegram, web, kiosko y checada manual llegan a registros con sello digital, a tu panel, y de ahí a incidencias y resultados" loading="lazy" width="540" height="960">
+  <div class="diag" role="img" aria-label="Diagrama animado: Telegram, web, kiosko y checada manual llegan a registros con sello digital, a tu panel, y de ahí a incidencias y resultados"><div class="fd" id="fd" aria-hidden="true">
+  <div class="fd-a" id="fdt" style="left:60px;right:60px;top:110px;text-align:center"><div class="fd-h">4 formas de checar,</div><div class="fd-h" style="color:#4CD35E">todo llega a tu panel</div></div>
+  <svg class="fd-a" style="left:0;top:0" width="1080" height="1720" viewBox="0 0 1080 1720" fill="none" stroke-linecap="round">
+    <path id="fdl0" d="M157 790 C157 880 540 860 540 950" stroke="#7FB2FF" stroke-width="7" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+    <path id="fdl1" d="M412 790 C412 880 540 860 540 950" stroke="#7FB2FF" stroke-width="7" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+    <path id="fdl2" d="M667 790 C667 880 540 860 540 950" stroke="#7FB2FF" stroke-width="7" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+    <path id="fdl3" d="M922 790 C922 880 540 860 540 950" stroke="#7FB2FF" stroke-width="7" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+    <path id="fdl4" d="M540 1030 L540 1085" stroke="#7FB2FF" stroke-width="7" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+    <path id="fdl5" d="M540 1345 C540 1400 290 1380 290 1440" stroke="#7FB2FF" stroke-width="7" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+    <path id="fdl6" d="M540 1345 C540 1400 790 1380 790 1440" stroke="#7FB2FF" stroke-width="7" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+    <g id="fdpuntos" fill="#4CD35E"><circle r="10" opacity="0"/><circle r="10" opacity="0"/><circle r="10" opacity="0"/><circle r="10" opacity="0"/><circle r="10" opacity="0"/><circle r="10" opacity="0"/></g>
+  </svg>
+<div class="fd-c" id="fdc0" style="left:40px;top:420px"><div class="fd-i" style="background:#229ED9">📱</div><div class="fd-t">Telegram</div><div class="fd-s">GPS y selfie</div></div><div class="fd-c" id="fdc1" style="left:295px;top:420px"><div class="fd-i" style="background:#1F6FE5">🌐</div><div class="fd-t">Web</div><div class="fd-s">Su enlace, sin instalar nada</div></div><div class="fd-c" id="fdc2" style="left:550px;top:420px"><div class="fd-i" style="background:#0D3B8C">🖥️</div><div class="fd-t">Kiosko</div><div class="fd-s">Cara, PIN o gafete</div></div><div class="fd-c" id="fdc3" style="left:805px;top:420px"><div class="fd-i" style="background:#22A447">✍️</div><div class="fd-t">Manual</div><div class="fd-s">La registra el encargado</div></div>
+  <div class="fd-a" id="fdp" style="left:0;right:0;top:950px;text-align:center"><span class="fd-sello">Registros con sello digital</span></div>
+  <div class="fd-a fd-pan" id="fdpan"><img src="img/icono.svg" alt="" width="150" height="150"><div><div class="fd-pt">Tu panel</div><div class="fd-ps">Horarios, turnos, tolerancias y lugares de trabajo</div></div></div>
+  <div class="fd-a fd-r" id="fdr1" style="left:60px"><div class="fd-rt">📋 Incidencias</div><div class="fd-rs">Retardos · Faltas · Horas extra · Justificaciones</div></div>
+  <div class="fd-a fd-r" id="fdr2" style="left:560px"><div class="fd-rt">✅ Resultados</div><div class="fd-rs">Pago de la semana · Avisos en vivo · Reporte para la autoridad</div></div>
+</div></div>
   <div>
     <span class="eti">Cómo funciona</span>
     <h2>4 formas de checar, todo llega a tu panel</h2>
@@ -394,10 +420,44 @@ footer a{color:#dbe6fb;text-decoration:none}footer a:hover{text-decoration:under
   document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => pinta(b.dataset.m));
   pinta('mes');
 
+
+  // Diagrama animado de «4 formas de checar» (la misma escena del video): se arma al verlo y los puntos siguen fluyendo
+  (function () {
+    const cl = x => Math.max(0, Math.min(1, x)), eo = x => { x = cl(x); return 1 - Math.pow(1 - x, 3); };
+    const ent = (t, a, d) => eo((t - a) / (d || 0.6)), $i = id => document.getElementById(id);
+    const S = (id, o, y, sc) => { const e = $i(id); e.style.opacity = o; e.style.transform = 'translate(0,' + (y || 0) + 'px) scale(' + (sc == null ? 1 : sc) + ')'; };
+    const pts = $i('fdpuntos').children, rutas = ['fdl0', 'fdl1', 'fdl2', 'fdl3', 'fdl5', 'fdl6'].map($i), largos = rutas.map(p => p.getTotalLength());
+    const caja = document.querySelector('.diag'), escala = () => { $i('fd').style.transform = 'scale(' + (caja.clientWidth / 1080) + ')'; };
+    escala(); if ('ResizeObserver' in window) new ResizeObserver(escala).observe(caja); else addEventListener('resize', escala);
+    const quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function pinta(t, flujo) {
+      let q = ent(t, 0.1); S('fdt', q, (1 - q) * 60);
+      [0, 1, 2, 3].forEach(i => { const z = ent(t, 0.4 + i * 0.22, 0.45); S('fdc' + i, z, (1 - z) * 80, 0.85 + 0.15 * z); });
+      [0, 1, 2, 3].forEach(i => { $i('fdl' + i).style.strokeDashoffset = 1000 - 1000 * eo((t - 1.5) / 0.7); });
+      q = ent(t, 2.1, 0.4); S('fdp', q, 0, 0.8 + 0.2 * q);
+      $i('fdl4').style.strokeDashoffset = 1000 - 1000 * eo((t - 2.4) / 0.4);
+      q = ent(t, 2.6, 0.5); S('fdpan', q, (1 - q) * 60, 0.9 + 0.1 * q);
+      [5, 6].forEach(i => { $i('fdl' + i).style.strokeDashoffset = 1000 - 1000 * eo((t - 3.2) / 0.6); });
+      q = ent(t, 3.6, 0.5); S('fdr1', q, (1 - q) * 60); q = ent(t, 3.9, 0.5); S('fdr2', q, (1 - q) * 60);
+      rutas.forEach((pa, i) => {
+        const ini = i < 4 ? 2.2 : 3.8, u = ((t - ini) * 0.9 + i * 0.17) % 1;
+        if (!flujo || t < ini) { pts[i].setAttribute('opacity', 0); return; }
+        const pt = pa.getPointAtLength(largos[i] * u); pts[i].setAttribute('cx', pt.x); pts[i].setAttribute('cy', pt.y); pts[i].setAttribute('opacity', 1);
+      });
+    }
+    if (quieto || !('IntersectionObserver' in window)) { pinta(99, false); return; }
+    pinta(0, true);
+    let t0 = null, visible = false, raf = 0;
+    const paso = now => { if (t0 === null) t0 = now; pinta((now - t0) / 1000, true); raf = visible ? requestAnimationFrame(paso) : 0; };
+    new IntersectionObserver(es => {
+      visible = es[0].isIntersecting;
+      if (visible && !raf) { if (t0 !== null) t0 = performance.now() - Math.max(4.5, (performance.now() - t0) / 1000) * 1000; raf = requestAnimationFrame(paso); }
+    }, { threshold: 0.25 }).observe($i('fd'));
+  })();
   // Aparecen al bajar
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('vis'); io.unobserve(x.target); } }), { threshold: 0.12 });
-    document.querySelectorAll('.formas img,.formas h2,.lista4>div,.cab,.rail figure,.tj,.dgrid>div,.aut .in>*,.chk li,.plan,.faq h2,.faq details,.fin .in>*').forEach((el, i) => {
+    document.querySelectorAll('.formas h2,.lista4>div,.cab,.rail figure,.tj,.dgrid>div,.aut .in>*,.chk li,.plan,.faq h2,.faq details,.fin .in>*').forEach((el, i) => {
       el.classList.add('rv'); el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el);
     });
   }

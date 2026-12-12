@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DigiCheck</title>
+<meta name="description" content="La app de DigiCheck: tu panel, el kiosko de la entrada y tu checador personal.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#071E4A">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/img/icono.svg">
+<link rel="apple-touch-icon" href="/img/icono_192.png">
+<style>
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(/fonts/poppins-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:800;font-display:swap;src:url(/fonts/poppins-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format("woff2")}
+:root{--navy:#0D3B8C;--azul:#1F6FE5;--verde:#22A447;--verde2:#4CD35E;--hondo:#071E4A;--ink:#11203d;--ink2:#4a5d7e;--linea:#dbe4f3;--bg:#EEF3FB}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+.top{background:radial-gradient(circle at 15% 0%,#1F6FE5,var(--navy) 55%,var(--hondo));color:#fff;padding:calc(env(safe-area-inset-top) + 18px) 20px 26px}
+.marca{display:flex;align-items:center;gap:10px;font:800 23px Poppins;letter-spacing:-.02em}.marca img{width:40px;height:40px}.marca b{color:var(--verde2)}
+.top p{margin:12px 0 0;color:#d6e2f8;font-size:15.5px;max-width:520px}
+main{max-width:560px;margin:0 auto;padding:18px 16px calc(env(safe-area-inset-bottom) + 30px)}
+h2{font:600 17px Poppins;margin:22px 4px 10px}
+.acc{display:flex;align-items:center;gap:14px;width:100%;background:#fff;border:1px solid var(--linea);border-radius:18px;padding:14px 14px 14px 16px;margin-bottom:10px;text-align:left;cursor:pointer;color:inherit}
+.acc:active{transform:scale(.99)}.acc .ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:#e7f0ff}
+.acc.kiosko .ic{background:#e5f7ea}.acc.personal .ic{background:#fff4e0}
+.acc .tx{flex:1;min-width:0}.acc b{display:block;font:600 16.5px Poppins;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc small{display:block;color:var(--ink2);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc .auto{display:inline-block;margin-top:3px;background:var(--verde);color:#fff;border-radius:999px;font:600 11.5px Inter;padding:1px 8px}
+.mas{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:transparent;font-size:22px;color:var(--ink2);cursor:pointer}
+.menu{background:#fff;border:1px solid var(--linea);border-radius:16px;margin:-4px 0 12px;padding:6px;display:grid;gap:2px}
+.menu button{background:none;border:0;text-align:left;padding:12px 12px;border-radius:10px;cursor:pointer;color:var(--ink);font-size:15.5px}.menu button:hover{background:var(--bg)}.menu .mal{color:#c0262d}
+.caja{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:18px}
+.caja label{display:block;font:600 15px Poppins;margin-bottom:8px}
+.fila{display:flex;gap:8px}.fila input{flex:1;min-width:0;border:1.5px solid var(--linea);border-radius:12px;padding:0 12px;min-height:48px;background:#fbfcff}
+.fila input:focus{outline:none;border-color:var(--azul)}
+.btn{min-height:48px;border-radius:999px;border:0;padding:0 20px;font:600 15.5px Poppins;cursor:pointer;background:var(--navy);color:#fff}.btn.v{background:linear-gradient(180deg,var(--verde2),var(--verde))}.btn.l{background:#e7f0ff;color:var(--navy)}
+.err{color:#c0262d;font-size:14px;margin:8px 2px 0;min-height:0}
+.guia{display:grid;gap:10px}
+.guia details{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:0 16px}
+.guia summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 0;font:600 15.5px Poppins}.guia summary::-webkit-details-marker{display:none}
+.guia summary span{font-size:22px}.guia summary::after{content:"+";margin-left:auto;color:var(--azul);font-size:22px}.guia details[open] summary::after{content:"–"}
+.guia ol{margin:0 0 14px;padding-left:22px;color:var(--ink2);font-size:15px}.guia li{margin:4px 0}
+.nota{font-size:13.5px;color:var(--ink2);margin:16px 4px 0}.nota a{color:var(--azul)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translate(-50%,30px);opacity:0;background:#11203d;color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;transition:.25s;max-width:90vw;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.abriendo{position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#1F6FE5,var(--navy) 55%,var(--hondo));color:#fff;display:none;place-items:center;text-align:center;z-index:8;padding:24px}
+.abriendo.on{display:grid}.abriendo img{width:84px;height:84px}.abriendo h3{font:600 20px Poppins;margin:16px 0 4px}.abriendo p{margin:0 0 22px;color:#cfe0ff}
+.abriendo .btn{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.4)}
+.giro{width:34px;height:34px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;margin:0 auto 18px;animation:g 0.8s linear infinite}@keyframes g{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.giro{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="marca"><img src="/img/icono.svg" alt="" width="40" height="40"><span>Digi<b>Check</b></span></div>
+  <p id="saludo">Guarda aquí tus accesos de DigiCheck y ábrelos con un toque.</p>
+</header>
+<main>
+  <div id="lista"></div>
+
+  <h2 id="tAgregar">Agregar un acceso</h2>
+  <div class="caja">
+    <label for="enlace">Pega el enlace que te dieron</label>
+    <div class="fila"><input id="enlace" type="url" inputmode="url" autocomplete="off" placeholder="https://…" aria-describedby="err"><button class="btn l" id="pegar" type="button">Pegar</button></div>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn v" id="guardar" type="button" style="width:100%;margin-top:12px">Guardar</button>
+  </div>
+
+  <h2>¿Dónde consigo mi enlace?</h2>
+  <div class="guia">
+    <details><summary><span>🧑‍💼</span>Soy el dueño o un encargado</summary><ol>
+      <li>En Telegram, abre el bot de encargados de tu empresa y escribe <b>/panel</b>.</li>
+      <li>Mantén presionado el enlace que te manda y elige <b>Copiar</b>.</li>
+      <li>Regresa aquí y toca <b>Pegar</b> y luego <b>Guardar</b>.</li>
+      <li>También puedes tocar <b>Compartir</b> en el enlace y elegir <b>DigiCheck</b>.</li></ol></details>
+    <details><summary><span>📟</span>Es la tablet del kiosko</summary><ol>
+      <li>En el panel ve a <b>Ajustes → Kioscos</b> y copia el enlace del kiosko de esta tablet.</li>
+      <li>Pégalo aquí y toca <b>Guardar</b>.</li>
+      <li>Toca <b>⋯</b> en el kiosko y elige <b>Abrir siempre al iniciar</b>: la tablet entra directo al kiosko.</li></ol></details>
+    <details><summary><span>👷</span>Soy trabajador</summary><ol>
+      <li>Pídele a tu encargado tu enlace de <b>📱 Tu checador</b>.</li>
+      <li>Cuando te llegue, cópialo, pégalo aquí y toca <b>Guardar</b>.</li>
+      <li>Si checas por Telegram, no necesitas nada más: sigue igual.</li></ol></details>
+  </div>
+  <p class="nota">Tus enlaces llevan una clave: se guardan solo en este celular o tablet y no los compartas fuera de tu empresa. <a href="/terminos.html">Términos y privacidad</a></p>
+</main>
+
+<div class="abriendo" id="abriendo" role="dialog" aria-live="polite"><div>
+  <img src="/img/icono.svg" alt="" width="84" height="84"><div class="giro" style="margin:18px auto 0"></div>
+  <h3 id="abrTit" style="margin-top:18px">Abriendo…</h3><p id="abrSub"></p>
+  <button class="btn" id="abrCancel" type="button">Ver mis accesos</button>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+  const CLAVE = 'dgc_accesos';
+  const TIPOS = { panel: { ic: '🧑‍💼', nom: 'Panel' }, kiosko: { ic: '📟', nom: 'Kiosko' }, personal: { ic: '👷', nom: 'Mi checador' } };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const leer = () => { try { const l = JSON.parse(localStorage.getItem(CLAVE) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
+  const guardarL = l => { try { localStorage.setItem(CLAVE, JSON.stringify(l)); return true; } catch (e) { return false; } };
+  const ses = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} } };
+  const toast = t => { const a = $('toast'); a.textContent = t; a.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => a.classList.remove('on'), 3200); };
+
+  // Solo enlaces de DigiCheck (sus dominios, GitHub Pages y Google Apps Script)
+  function limpiar(texto) {
+    const m = String(texto || '').match(/https:\/\/[^\s<>"']+/); if (!m) return null;
+    let u; try { u = new URL(m[0].replace(/[).,;]+$/, '')); } catch (e) { return null; }
+    const h = u.hostname.toLowerCase();
+    const ok = h === 'digicheck.app' || h.endsWith('.digicheck.app') || h.endsWith('.github.io') || h === 'script.google.com' || h.endsWith('.googleusercontent.com');
+    if (!ok || u.protocol !== 'https:') return null;
+    if ((h === 'digicheck.app' || h === 'www.digicheck.app') && (u.pathname === '/' || u.pathname.startsWith('/app'))) return null;   // la propia página
+    return u.href;
+  }
+  function tipoDe(url) {
+    const s = url.split('?').slice(1).join('?') + '&' + (url.split('#')[1] || '');
+    if (/(^|[&#?])k=/.test(s)) return 'kiosko';
+    if (/(^|[&#?])w=/.test(s)) return 'personal';
+    return 'panel';
+  }
+  function lugar(url) { try { const h = new URL(url).hostname; if (h === 'kiosko.digicheck.app' || h === 'script.google.com' || h.endsWith('.googleusercontent.com')) return ''; return h.replace(/\.digicheck\.app$/, '').replace(/\.github\.io$/, ''); } catch (e) { return ''; } }
+  const sub = x => { const t = (TIPOS[x.tipo] || TIPOS.panel).nom, l = lugar(x.url); return x.nombre === t ? (l ? l + ' · toca para abrir' : 'Toca para abrir') : t + (l ? ' · ' + l : ''); };
+  function agregar(texto, nombre) {
+    const url = limpiar(texto);
+    if (!url) return { error: 'Ese no parece un enlace de DigiCheck. Cópialo completo, empieza con https://' };
+    const l = leer(), ya = l.find(x => x.url === url);
+    if (ya) return { ya: true, item: ya };
+    const tipo = tipoDe(url), n = l.filter(x => x.tipo === tipo).length;
+    const item = { id: Date.now().toString(36), url: url, tipo: tipo, nombre: nombre || TIPOS[tipo].nom + (n ? ' ' + (n + 1) : ''), auto: false, f: Date.now() };
+    l.push(item); if (!guardarL(l)) return { error: 'Este aparato no deja guardar. Revisa que no esté en modo incógnito.' };
+    return { ok: true, item: item };
+  }
+  function abrir(item) {
+    ses.set('dgc_abierto', '1');
+    const l = leer(); const x = l.find(i => i.id === item.id); if (x) { x.uso = Date.now(); guardarL(l); }
+    location.href = item.url;
+  }
+
+  let abierto = null;
+  function pintar() {
+    const l = leer().sort((a, b) => (b.auto - a.auto) || ((b.uso || b.f) - (a.uso || a.f)));
+    $('saludo').textContent = l.length ? 'Toca un acceso para abrirlo.' : 'Guarda aquí tus accesos de DigiCheck y ábrelos con un toque.';
+    $('tAgregar').textContent = l.length ? 'Agregar otro acceso' : 'Agregar un acceso';
+    $('lista').innerHTML = l.length ? '<h2>Mis accesos</h2>' + l.map(x => {
+      const t = TIPOS[x.tipo] || TIPOS.panel;
+      return '<div class="acc ' + x.tipo + '" role="button" tabindex="0" data-abrir="' + x.id + '"><span class="ic" aria-hidden="true">' + t.ic + '</span><span class="tx"><b>' + esc(x.nombre) + '</b><small>' + esc(sub(x)) + '</small>' +
+        (x.auto ? '<span class="auto">Abre al iniciar</span>' : '') + '</span><button class="mas" type="button" aria-label="Opciones de ' + esc(x.nombre) + '" data-mas="' + x.id + '">⋯</button></div>' +
+        (abierto === x.id ? '<div class="menu"><button type="button" data-auto="' + x.id + '">' + (x.auto ? '✖ Ya no abrir al iniciar' : '⭐ Abrir siempre al iniciar') + '</button><button type="button" data-ren="' + x.id + '">✏️ Cambiar nombre</button><button type="button" class="mal" data-quitar="' + x.id + '">🗑 Quitar de esta app</button></div>' : '');
+    }).join('') : '';
+  }
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-abrir],[data-mas],[data-auto],[data-ren],[data-quitar]'); if (!t) return;
+    const g = a => t.getAttribute(a);
+    if (g('data-mas')) { e.stopPropagation(); abierto = abierto === g('data-mas') ? null : g('data-mas'); pintar(); return; }
+    const l = leer();
+    if (g('data-auto')) { const x = l.find(i => i.id === g('data-auto')); const on = !x.auto; l.forEach(i => { i.auto = false; }); x.auto = on; guardarL(l); abierto = null; pintar(); toast(on ? 'Listo: «' + x.nombre + '» se abre solo al iniciar.' : 'Ya no se abre solo.'); return; }
+    if (g('data-ren')) { const x = l.find(i => i.id === g('data-ren')); const n = prompt('Nombre para este acceso:', x.nombre); if (n && n.trim()) { x.nombre = n.trim().slice(0, 40); guardarL(l); } abierto = null; pintar(); return; }
+    if (g('data-quitar')) { const x = l.find(i => i.id === g('data-quitar')); if (confirm('¿Quitar «' + x.nombre + '» de esta app? Puedes volver a agregarlo con su enlace.')) { guardarL(l.filter(i => i.id !== x.id)); abierto = null; pintar(); toast('Quitado.'); } return; }
+    if (g('data-abrir')) { const x = l.find(i => i.id === g('data-abrir')); if (x) abrir(x); }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('[data-abrir]')) e.target.click(); });
+
+  function guardarDesdeCampo() {
+    const r = agregar($('enlace').value);
+    $('err').textContent = r.error || '';
+    if (r.error) return;
+    $('enlace').value = ''; pintar();
+    toast(r.ya ? 'Ese acceso ya estaba guardado.' : '«' + r.item.nombre + '» guardado. Tócalo para abrirlo.');
+  }
+  $('guardar').onclick = guardarDesdeCampo;
+  $('enlace').addEventListener('keydown', e => { if (e.key === 'Enter') guardarDesdeCampo(); });
+  $('pegar').onclick = async () => {
+    try { const t = await navigator.clipboard.readText(); $('enlace').value = t; if (limpiar(t)) guardarDesdeCampo(); else $('err').textContent = t ? 'Lo que copiaste no es un enlace de DigiCheck.' : 'No hay nada copiado.'; }
+    catch (e) { $('enlace').focus(); $('err').textContent = 'Mantén presionado el campo y elige «Pegar».'; }
+  };
+
+  // Llegó un enlace compartido (Compartir → DigiCheck) o en ?agregar=
+  const q = new URLSearchParams(location.search), compartido = [q.get('url'), q.get('text'), q.get('title'), q.get('agregar')].filter(Boolean).join(' ');
+  if (compartido) {
+    const r = agregar(compartido);
+    history.replaceState(null, '', location.pathname);
+    setTimeout(() => toast(r.error ? r.error : r.ya ? 'Ese acceso ya estaba guardado.' : '«' + r.item.nombre + '» guardado.'), 300);
+  }
+  pintar();
+
+  // Abrir solo al iniciar (una vez por sesión: si regresas con «atrás», te quedas aquí)
+  const auto = leer().find(x => x.auto);
+  if (auto && !compartido && !ses.get('dgc_abierto')) {
+    $('abrTit').textContent = 'Abriendo ' + auto.nombre + '…'; $('abrSub').textContent = 'Para ver tus otros accesos, toca el botón.';
+    $('abriendo').classList.add('on');
+    const tm = setTimeout(() => abrir(auto), 1400);
+    $('abrCancel').onclick = () => { clearTimeout(tm); ses.set('dgc_abierto', '1'); $('abriendo').classList.remove('on'); };
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

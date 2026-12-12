@@ -1,0 +1,26 @@
+{
+  "id": "/app/",
+  "name": "DigiCheck",
+  "short_name": "DigiCheck",
+  "description": "Checador de asistencia: tu panel, el kiosko de la entrada y tu checador personal en una sola app.",
+  "lang": "es-MX",
+  "dir": "ltr",
+  "start_url": "/app/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#071E4A",
+  "theme_color": "#071E4A",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "/img/icono_192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icono_512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icono_maskable_192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/img/icono_maskable_512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "share_target": {
+    "action": "/app/",
+    "method": "GET",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  }
+}
