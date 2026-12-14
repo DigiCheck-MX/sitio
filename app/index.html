@@ -107,13 +107,14 @@ h2{font:600 17px Poppins;margin:22px 4px 10px}
   const ses = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) {} } };
   const toast = t => { const a = $('toast'); a.textContent = t; a.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => a.classList.remove('on'), 3200); };
 
-  // Solo enlaces de DigiCheck (sus dominios, GitHub Pages y Google Apps Script)
+  // Enlaces de DigiCheck (sus dominios, GitHub Pages y Google Apps Script) o el dominio propio de la empresa (p. ej. panel.miempresa.com)
+  const esConocido = h => h === 'digicheck.app' || h.endsWith('.digicheck.app') || h.endsWith('.github.io') || h === 'script.google.com' || h.endsWith('.googleusercontent.com');
   function limpiar(texto) {
     const m = String(texto || '').match(/https:\/\/[^\s<>"']+/); if (!m) return null;
     let u; try { u = new URL(m[0].replace(/[).,;]+$/, '')); } catch (e) { return null; }
     const h = u.hostname.toLowerCase();
-    const ok = h === 'digicheck.app' || h.endsWith('.digicheck.app') || h.endsWith('.github.io') || h === 'script.google.com' || h.endsWith('.googleusercontent.com');
-    if (!ok || u.protocol !== 'https:') return null;
+    if (u.protocol !== 'https:' || u.username || u.password) return null;
+    if (h.indexOf('.') < 1 || /^[\d.]+$/.test(h) || /[\[\]:]/.test(h)) return null;   // sin IP ni nombres sueltos (localhost)
     if ((h === 'digicheck.app' || h === 'www.digicheck.app') && (u.pathname === '/' || u.pathname.startsWith('/app'))) return null;   // la propia página
     return u.href;
   }
@@ -127,9 +128,11 @@ h2{font:600 17px Poppins;margin:22px 4px 10px}
   const sub = x => { const t = (TIPOS[x.tipo] || TIPOS.panel).nom, l = lugar(x.url); return x.nombre === t ? (l ? l + ' · toca para abrir' : 'Toca para abrir') : t + (l ? ' · ' + l : ''); };
   function agregar(texto, nombre) {
     const url = limpiar(texto);
-    if (!url) return { error: 'Ese no parece un enlace de DigiCheck. Cópialo completo, empieza con https://' };
+    if (!url) return { error: 'Ese no parece un enlace. Cópialo completo, empieza con https://' };
     const l = leer(), ya = l.find(x => x.url === url);
     if (ya) return { ya: true, item: ya };
+    const host = new URL(url).hostname.toLowerCase();
+    if (!esConocido(host) && !confirm('Ese enlace es de «' + host + '», que no es un dominio de DigiCheck.\n\nGuárdalo solo si es el panel o el kiosko de tu empresa (por ejemplo, uno con su propio dominio). ¿Guardarlo?')) return { error: 'No se guardó ese enlace.' };
     const tipo = tipoDe(url), n = l.filter(x => x.tipo === tipo).length;
     const item = { id: Date.now().toString(36), url: url, tipo: tipo, nombre: nombre || TIPOS[tipo].nom + (n ? ' ' + (n + 1) : ''), auto: false, f: Date.now() };
     l.push(item); if (!guardarL(l)) return { error: 'Este aparato no deja guardar. Revisa que no esté en modo incógnito.' };
@@ -183,7 +186,7 @@ h2{font:600 17px Poppins;margin:22px 4px 10px}
   $('guardar').onclick = guardarDesdeCampo;
   $('enlace').addEventListener('keydown', e => { if (e.key === 'Enter') guardarDesdeCampo(); });
   $('pegar').onclick = async () => {
-    try { const t = await navigator.clipboard.readText(); $('enlace').value = t; if (limpiar(t)) guardarDesdeCampo(); else $('err').textContent = t ? 'Lo que copiaste no es un enlace de DigiCheck.' : 'No hay nada copiado.'; }
+    try { const t = await navigator.clipboard.readText(); $('enlace').value = t; if (limpiar(t)) guardarDesdeCampo(); else $('err').textContent = t ? 'Lo que copiaste no es un enlace. Debe empezar con https://' : 'No hay nada copiado.'; }
     catch (e) { $('enlace').focus(); $('err').textContent = 'Mantén presionado el campo y elige «Pegar».'; }
   };
 
